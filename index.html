@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Meta SEO Dasar -->
+    <title>Nama Anda — Web & Backend Developer</title>
+    <meta
+      name="description"
+      content="Portofolio pribadi Nama Anda, seorang Web & Backend Developer yang fokus membangun aplikasi web cepat, aman, dan mudah digunakan."
+    />
+    <meta name="author" content="Nama Anda" />
+
+    <!-- [LIBRARY] Google Fonts (Maksimal 2 font: Plus Jakarta Sans & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- [LIBRARY] Tailwind CSS v3.4.17 via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      // Konfigurasi Tailwind kustom (Warna Utama: #2563EB, Aksen: #0EA5E9)
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              heading: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563EB", // Biru Utama
+              accent: "#0EA5E9", // Biru Langit (Aksen)
+              surface: "#FAFAFA", // Latar Off-white
+              ink: "#0F172A", // Teks Gelap (WCAG AA)
+              muted: "#475569", // Teks Sekunder (WCAG AA)
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- [LIBRARY] AOS (Animate On Scroll) v2.3.4 CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- [KODE BUATAN SENDIRI] Stylesheet Kustom -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-surface text-ink font-sans antialiased text-base md:text-[17px] leading-[1.6]"
+  >
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div
+        class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
+        <a
+          href="#hero"
+          class="font-heading font-bold text-xl tracking-tight text-ink"
+        >
+          Nama<span class="text-primary">.</span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-muted"
+          aria-label="Navigasi Utama"
+        >
+          <a href="#hero" class="nav-link hover:text-primary transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="#proyek"
+            class="nav-link hover:text-primary transition-colors"
+            >Proyek</a
+          >
+          <a
+            href="#tentang"
+            class="nav-link hover:text-primary transition-colors"
+            >Tentang</a
+          >
+          <a
+            href="#kontak"
+            class="nav-link hover:text-primary transition-colors"
+            >Kontak</a
+          >
+        </nav>
+
+        <!-- [KODE BUATAN SENDIRI + LIBRARY LUCIDE] Tombol Hamburger Mobile -->
+        <button
+          id="menu-toggle"
+          class="md:hidden p-2 rounded-lg text-ink hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile Dropdown -->
+      <nav
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 text-base font-medium text-muted"
+        aria-label="Navigasi Mobile"
+      >
+        <a href="#hero" class="mobile-nav-link block py-1 hover:text-primary"
+          >Beranda</a
+        >
+        <a href="#proyek" class="mobile-nav-link block py-1 hover:text-primary"
+          >Proyek</a
+        >
+        <a href="#tentang" class="mobile-nav-link block py-1 hover:text-primary"
+          >Tentang</a
+        >
+        <a href="#kontak" class="mobile-nav-link block py-1 hover:text-primary"
+          >Kontak</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= 1. HERO SECTION ================= -->
+      <section
+        id="hero"
+        class="hero-gradient pt-32 pb-20 md:pt-44 md:pb-28 px-6"
+      >
+        <div class="max-w-5xl mx-auto">
+          <div class="max-w-2xl" data-aos="fade-up">
+            <p
+              class="text-sm font-semibold uppercase tracking-wider text-primary mb-3"
+            >
+              Web & Backend Developer
+            </p>
+            <h1
+              class="font-heading text-4xl md:text-5xl font-extrabold text-ink tracking-tight leading-tight mb-5"
+            >
+              Halo, saya Nama Anda.
+            </h1>
+            <p class="text-lg md:text-xl text-muted leading-relaxed mb-8">
+              Saya merancang dan membangun aplikasi web yang cepat, terstruktur
+              rapi, dan memecahkan masalah bisnis nyata.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#proyek"
+                class="btn-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-medium shadow-sm hover:shadow-md transition-all"
+              >
+                Lihat Proyek
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#kontak"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-300 text-ink font-medium hover:border-primary hover:text-primary transition-colors"
+              >
+                Hubungi Saya
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. PROYEK SECTION ================= -->
+      <section
+        id="proyek"
+        class="py-20 md:py-24 px-6 bg-white border-y border-slate-200/70"
+      >
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-12" data-aos="fade-up">
+            <h2 class="font-heading text-3xl font-bold text-ink mb-3">
+              Proyek Pilihan
+            </h2>
+            <p class="text-muted max-w-xl">
+              Beberapa karya terbaru yang saya kerjakan untuk klien maupun
+              proyek eksplorasi pribadi.
+            </p>
+          </div>
+
+          <!-- Grid 4 Kartu Proyek -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Kartu 1 -->
+            <article
+              class="bg-surface rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              data-aos="fade-up"
+            >
+              <img
+                src="https://placehold.co/800x450/e2e8f0/1e293b?text=Proyek+1"
+                alt="Tampilan aplikasi sistem kasir UMKM"
+                loading="lazy"
+                class="w-full h-52 object-cover"
+              />
+              <div class="p-6 flex flex-col flex-grow">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wider text-primary mb-1"
+                  >Full-Stack Developer</span
+                >
+                <h3 class="font-heading text-xl font-bold text-ink mb-2">
+                  Sistem Kasir & Stok UMKM
+                </h3>
+                <p class="text-muted text-sm md:text-base mb-6 flex-grow">
+                  Aplikasi web pencatatan transaksi harian dan manajemen stok
+                  otomatis untuk membantu toko ritel lokal memantau arus kas.
+                </p>
+                <div
+                  class="flex items-center gap-4 pt-4 border-t border-slate-200/70 text-sm font-medium"
+                >
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-primary hover:underline"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> Kode Sumber
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Kartu 2 -->
+            <article
+              class="bg-surface rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <img
+                src="https://placehold.co/800x450/e2e8f0/1e293b?text=Proyek+2"
+                alt="Tampilan API monitor harga e-commerce"
+                loading="lazy"
+                class="w-full h-52 object-cover"
+              />
+              <div class="p-6 flex flex-col flex-grow">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wider text-primary mb-1"
+                  >Backend Engineer</span
+                >
+                <h3 class="font-heading text-xl font-bold text-ink mb-2">
+                  Price Monitor & Notifikasi API
+                </h3>
+                <p class="text-muted text-sm md:text-base mb-6 flex-grow">
+                  Layanan pemantauan harga produk e-commerce secara berkala yang
+                  mengirimkan notifikasi instan ke Telegram dan Discord.
+                </p>
+                <div
+                  class="flex items-center gap-4 pt-4 border-t border-slate-200/70 text-sm font-medium"
+                >
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-primary hover:underline"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> Kode Sumber
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Kartu 3 -->
+            <article
+              class="bg-surface rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              data-aos="fade-up"
+            >
+              <img
+                src="https://placehold.co/800x450/e2e8f0/1e293b?text=Proyek+3"
+                alt="Tampilan landing page agensi kreatif"
+                loading="lazy"
+                class="w-full h-52 object-cover"
+              />
+              <div class="p-6 flex flex-col flex-grow">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wider text-primary mb-1"
+                  >Frontend Developer</span
+                >
+                <h3 class="font-heading text-xl font-bold text-ink mb-2">
+                  Landing Page Studio Kreatif
+                </h3>
+                <p class="text-muted text-sm md:text-base mb-6 flex-grow">
+                  Website profil perusahaan dengan skor performa Lighthouse 99+,
+                  optimasi SEO dasar, dan animasi transisi yang ringan.
+                </p>
+                <div
+                  class="flex items-center gap-4 pt-4 border-t border-slate-200/70 text-sm font-medium"
+                >
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-primary hover:underline"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> Kode Sumber
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Kartu 4 -->
+            <article
+              class="bg-surface rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <img
+                src="https://placehold.co/800x450/e2e8f0/1e293b?text=Proyek+4"
+                alt="Tampilan dasbor analitik keuangan"
+                loading="lazy"
+                class="w-full h-52 object-cover"
+              />
+              <div class="p-6 flex flex-col flex-grow">
+                <span
+                  class="text-xs font-semibold uppercase tracking-wider text-primary mb-1"
+                  >UI/UX & Frontend</span
+                >
+                <h3 class="font-heading text-xl font-bold text-ink mb-2">
+                  Dasbor Ringkasan Keuangan
+                </h3>
+                <p class="text-muted text-sm md:text-base mb-6 flex-grow">
+                  Antarmuka dasbor interaktif untuk melacak pengeluaran bulanan,
+                  target tabungan, dan ekspor laporan ke format CSV.
+                </p>
+                <div
+                  class="flex items-center gap-4 pt-4 border-t border-slate-200/70 text-sm font-medium"
+                >
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-primary hover:underline"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                  </a>
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> Kode Sumber
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. TENTANG SECTION ================= -->
+      <section id="tentang" class="py-20 md:py-24 px-6">
+        <div
+          class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
+        >
+          <div class="md:col-span-5" data-aos="fade-up">
+            <img
+              src="https://placehold.co/500x550/e2e8f0/1e293b?text=Foto+Profil"
+              alt="Foto profil Nama Anda"
+              loading="lazy"
+              class="w-full max-w-sm mx-auto rounded-2xl shadow-sm object-cover aspect-[4/5]"
+            />
+          </div>
+          <div class="md:col-span-7" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="font-heading text-3xl font-bold text-ink mb-4">
+              Tentang Saya
+            </h2>
+            <p class="text-muted mb-6">
+              Saya adalah seorang pengembang web yang berbasis di Jakarta dengan
+              ketertarikan besar pada arsitektur backend yang bersih dan
+              antarmuka pengguna yang intuitif. Saya senang mengubah ide
+              kompleks menjadi produk digital yang fungsional dan mudah diakses
+              oleh siapa saja.
+            </p>
+            <h3 class="font-heading text-lg font-semibold text-ink mb-3">
+              Keahlian Utama
+            </h3>
+            <ul class="flex flex-wrap gap-2.5">
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                HTML5 & CSS3
+              </li>
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                JavaScript (ES6+)
+              </li>
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                Tailwind CSS
+              </li>
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                Python & FastAPI
+              </li>
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                REST API & SQL
+              </li>
+              <li
+                class="px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-ink"
+              >
+                Git & GitHub
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. KONTAK SECTION ================= -->
+      <section
+        id="kontak"
+        class="py-20 md:py-24 px-6 bg-white border-t border-slate-200/70"
+      >
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+          <!-- Info Kontak & Sosial Media -->
+          <div class="md:col-span-5" data-aos="fade-up">
+            <h2 class="font-heading text-3xl font-bold text-ink mb-4">
+              Mari Terhubung
+            </h2>
+            <p class="text-muted mb-8">
+              Terbuka untuk peluang kerja penuh waktu, proyek freelance, atau
+              sekadar berdiskusi seputar pengembangan web.
+            </p>
+            <div class="space-y-4 text-sm md:text-base">
+              <a
+                href="mailto:email@anda.com"
+                class="flex items-center gap-3 text-ink hover:text-primary transition-colors"
+              >
+                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                email@anda.com
+              </a>
+              <div class="flex items-center gap-4 pt-2">
+                <a
+                  href="https://github.com/username"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  class="p-2.5 rounded-xl bg-surface border border-slate-200 text-muted hover:text-primary hover:border-primary transition-colors"
+                >
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a
+                  href="https://linkedin.com/in/username"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  class="p-2.5 rounded-xl bg-surface border border-slate-200 text-muted hover:text-primary hover:border-primary transition-colors"
+                >
+                  <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a
+                  href="https://instagram.com/username"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  class="p-2.5 rounded-xl bg-surface border border-slate-200 text-muted hover:text-primary hover:border-primary transition-colors"
+                >
+                  <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- [LIBRARY FORMSPREE + KODE BUATAN SENDIRI] Formulir Kontak -->
+          <div class="md:col-span-7" data-aos="fade-up" data-aos-delay="100">
+            <!-- Ganti YOUR_FORM_ID dengan ID formulir Formspree Anda -->
+            <form
+              id="contact-form"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              novalidate
+              class="bg-surface p-6 md:p-8 rounded-2xl border border-slate-200/80 space-y-5"
+            >
+              <div>
+                <label
+                  for="name"
+                  class="block text-sm font-medium text-ink mb-1.5"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Contoh: Budi Santoso"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-ink focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-ink mb-1.5"
+                  >Alamat Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="budi@contoh.com"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-ink focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label
+                  for="message"
+                  class="block text-sm font-medium text-ink mb-1.5"
+                  >Pesan</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Ceritakan singkat tentang proyek atau kebutuhan Anda..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-ink focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                ></textarea>
+              </div>
+
+              <!-- Pesan Status Validasi / Pengiriman -->
+              <div
+                id="form-status"
+                class="hidden text-sm font-medium p-3 rounded-xl"
+                role="alert"
+              ></div>
+
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-white font-medium shadow-sm hover:shadow-md transition-all"
+              >
+                Kirim Pesan
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="py-8 px-6 text-center text-sm text-muted border-t border-slate-200/70 bg-surface"
+    >
+      <p>
+        © <span id="year"></span> Nama Anda. Dibuat dengan HTML, Tailwind CSS,
+        dan JavaScript.
+      </p>
+    </footer>
+
+    <!-- [LIBRARY] AOS v2.3.4 JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <!-- [LIBRARY] Lucide Icons v0.468.0 JS -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <!-- [KODE BUATAN SENDIRI] Script Utama -->
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+/* ==========================================================================
+   KUSTOMISASI DI LUAR TAILWIND CSS
+   ========================================================================== */
+
+/* Gradien lembut khusus pada area Hero */
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(14, 165, 233, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+
+/* Gradien lembut khusus pada tombol utama (Primary #2563EB -> Accent #0EA5E9) */
+.btn-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.05);
+}
+
+/* Penanda menu navigasi aktif */
+.nav-link.active {
+  color: #2563eb;
+  font-weight: 600;
+}
