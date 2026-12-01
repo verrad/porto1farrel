@@ -1,29 +1,281 @@
 /* ==========================================================================
-   KUSTOMISASI DI LUAR TAILWIND CSS
+   TEMA DARK SUPERNOVA / GALAKSI (Biru, Ungu, Hijau Aurora)
    ========================================================================== */
 
-/* Gradien lembut khusus pada area Hero */
-.hero-gradient {
-  background:
-    radial-gradient(
-      circle at top right,
-      rgba(14, 165, 233, 0.08),
-      transparent 45%
-    ),
-    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+/* 1. Progress Bar & Teks Gradien Supernova */
+.supernova-bar {
+  background: linear-gradient(90deg, #38bdf8 0%, #8b5cf6 50%, #10b981 100%);
 }
 
-/* Gradien lembut khusus pada tombol utama (Primary #2563EB -> Accent #0EA5E9) */
-.btn-gradient {
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+.supernova-text {
+  background: linear-gradient(120deg, #38bdf8 0%, #a78bfa 45%, #34d399 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: supernovaShimmer 6s ease-in-out infinite;
 }
 
-.btn-gradient:hover {
-  filter: brightness(1.05);
+@keyframes supernovaShimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
 }
 
-/* Penanda menu navigasi aktif */
+/* 2. Latar Grid Kosmik & Nebula Blobs */
+.cosmic-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 25%,
+    black 25%,
+    transparent 78%
+  );
+}
+
+.nebula-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.nebula-blue {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.24),
+    transparent 70%
+  );
+  animation: floatNebula 18s ease-in-out infinite;
+}
+
+.nebula-purple {
+  width: 520px;
+  height: 520px;
+  top: 28%;
+  left: -160px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.22),
+    transparent 70%
+  );
+  animation: floatNebula 22s ease-in-out infinite reverse;
+}
+
+.nebula-green {
+  width: 440px;
+  height: 440px;
+  bottom: -100px;
+  right: 12%;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.16),
+    transparent 70%
+  );
+  animation: floatNebula 20s ease-in-out infinite 2s;
+}
+
+@keyframes floatNebula {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -24px, 0) scale(1.08);
+  }
+}
+
+/* 3. Tombol Utama & Border Gradien Terminal */
+.btn-supernova {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #10b981 100%);
+  background-size: 180% 180%;
+  transition:
+    background-position 0.4s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-supernova:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px -6px rgba(139, 92, 246, 0.45);
+}
+
+.cosmic-border-card {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.45),
+    rgba(139, 92, 246, 0.45),
+    rgba(16, 185, 129, 0.45)
+  );
+  box-shadow: 0 20px 50px -20px rgba(56, 189, 248, 0.25);
+}
+
+/* 4. Animasi Masuk Hero (Staggered Entrance) */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. Spotlight Mengikuti Kursor pada Kartu */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(56, 189, 248, 0.14),
+    rgba(139, 92, 246, 0.08) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 6. Indikator Menu Navigasi Aktif & Mobile Menu */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6, #10b981);
+  transition: width 0.25s ease;
+}
+
 .nav-link.active {
-  color: #2563eb;
+  color: #f8fafc;
   font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+.mobile-menu {
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease,
+    visibility 0.3s ease;
+}
+
+.mobile-menu.is-open {
+  max-height: 360px;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 7. Filter Proyek & Badge Teknologi / Keahlian */
+.filter-btn.active {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.2),
+    rgba(139, 92, 246, 0.25)
+  );
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #f8fafc;
+}
+
+.tech-tag,
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tech-tag {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+.skill-pill {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.skill-pill:hover {
+  transform: translateY(-2px);
+}
+
+.tag-blue,
+.skill-blue {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+}
+
+.tag-purple,
+.skill-purple {
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+}
+
+.tag-green,
+.skill-green {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+/* 8. Aksesibilitas: Nonaktifkan Animasi jika OS Mengaktifkan Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .supernova-text,
+  .nebula-blob,
+  .hero-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
